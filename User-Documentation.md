@@ -1,14 +1,3 @@
-Add information on how to play the game. Think of this as the documentation for the customers of your game.
-How to start the game
-Assumptions around user input
-Explanation of software messages/output/ and how to read the board
-Explanation of user inputs/ and how to determine the cell number to enter for play
-Add information on what is allowed and not allowed (from user input)
-The sequence of play and what to expect
-How to end the game
-How to find the logs to get information on what happened during a game 
-
-
 # Welcome to the Documentation!
 
 This wiki contains various information on our Tic-Tac-Toe project. Users should expect an explanation of how to set up the game, how to read the board, how to make a move, what kind of inputs are allowed, how to play the game again, and the flow of the game itself.
@@ -36,7 +25,8 @@ Before we start, make sure that you have read the README file and have all the p
     * A non-numerical input or an input with spaces will also throw an error, though now our program tells the user to enter a number (1-9) that corresponds to an empty index
 
 ## Flow of the Game
-1. After running main.py, the user will be asked if they would like to hear the rules of the game.
+1. After running main.py, the user will be asked if they would like to hear the rules of the game. 
+**_For help running main.py, please see the relevant section in the README: https://github.com/swozzy/tic-tac-toe/blob/main/README.md_**
     * Answering **yes** will guide the player through the rules of tic-tac-toe. In addition to explaining the rules of the game, this introduction shows the user how to select a spot in the game board and what is not allowed. 
 There also four boards that are printed for reference: an empty board, a board mid-game, a game in which a player won, and a game in which players tied.
     * Answering **no** will skip the above step.
@@ -49,10 +39,10 @@ There also four boards that are printed for reference: an empty board, a board m
     * If the first player chooses to be **X**, then the second player will be **O**
     * If the first player chooses to be **O**, then the second player will be **X**
     * The consoles will print a message confirming the two players' symbols
-5. Now, the game begins! An empty grid is printed with indexes in which a player can put their respective symbol.
+5. Now, the game begins! An empty grid is printed with indexes in which a player can put their respective symbol. An updated board with the index a player has chosen will also be printed after each player makes a move.
     * The player chosen to go first will pick a spot first. This means entering a number (1-9) of a spot that has not been taken yet
     * The second player will do the same
-6. The two players will keep taking turns until one of them wins or the game is tied. Please see the "Win Conditions" section for what this means.
+6. The two players will keep taking turns (and the board will keep getting printed) until one of them wins or the game is tied. Please see the "Win Conditions" section for what this means.
     * If one of the players **WINS**: a "congratulations" message is printed along with the winner's name
     * If the game ends in a **TIE**: a "game-ended-in-a-tie" message is printed
 7. The users are asked if they would like to play again
@@ -70,4 +60,12 @@ There also four boards that are printed for reference: an empty board, a board m
 | Diagonal  | 3 5 7  | 1 5 9  | -----  |
 
 ## Logging Information
-All information on what happened during a game is logged in the game_log.log file in the folder.
+Information regarding what happened before, during, and after a game is played is logged in the game_log.log file in "tic-tac-toe-main/logger" folder. Feel free to use a text editor of your choosing to view this file. The time, date, level of the log, and details are all recorded.
+
+There are a few points at which this happens:
+* When the game starts for the very first time
+    * This does not include subsequent plays after the first game is done
+* When both players finish entering their names
+* When the game ends
+    * The logger records a tie if the game ended in a tie
+    * Or it will record the winner's name if that is the case
