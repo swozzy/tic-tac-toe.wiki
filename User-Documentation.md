@@ -63,7 +63,7 @@ There also four boards that are printed for reference: an empty board, a board m
 * By the time the entire 3x3 grid is filled a player should have won (and consequently, the other would have lost). If there are no more empty spaces in the grid and a player has not yet won then the game ends in a tie.
 * In order to win, a player is expected to fill either an entire row, column, or a diagonal line with their chosen symbol. Below is a table demonstrating possible ways to win.
 
-| Line's Orientation  | Ways to Win| "  | "  |
+| Way to Win  | Possible Indexes  | "  | "  |
 | ------------- | ------------- | ------------- | ------------- |
 | Row  | 1 2 3  | 4 5 6  | 7 8 9  |
 | Column  | 1 4 7  | 2 5 8  | 3 6 9  |
