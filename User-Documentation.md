@@ -49,8 +49,9 @@ There also four boards that are printed for reference: an empty board, a board m
     * Answering **yes** will restart the game from step 1. This means that players' choice of symbols, order in which they play, and their names will be overwritten
     * Answering **no** will make the program thank the players for playing and will terminate
 
-## Win Conditions
+## Ending the Game
 * By the time the entire 3x3 grid is filled a player should have won (and consequently, the other would have lost). If there are no more empty spaces in the grid and a player has not yet won then the game ends in a tie.
+* Users are expected to complete the entire game. They cannot quit mid-game unless they ```keyboard-interrupt``` the game or close the program.
 * In order to win, a player is expected to fill either an entire row, column, or a diagonal line with their chosen symbol. Below is a table demonstrating possible ways to win.
 
 | Way to Win  | Possible Indexes  | "  | "  |
