@@ -1,3 +1,15 @@
+Add User Documentation to Wiki within your GitHub (20 Points)
+The wiki will be used by users of your program (not developers). Add information on how to play the game. Think of this as the documentation for the customers of your game.
+How to start the game
+Assumptions around user input
+Explanation of software messages/output/ and how to read the board
+Explanation of user inputs/ and how to determine the cell number to enter for play
+Add information on what is allowed and not allowed (from user input)
+The sequence of play and what to expect
+How to end the game
+How to find the logs to get information on what happened during a game 
+
+
 Welcome to User Documentation!
 This wiki contains information on how to play the game.
 
