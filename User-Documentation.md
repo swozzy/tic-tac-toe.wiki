@@ -1,5 +1,4 @@
-Add User Documentation to Wiki within your GitHub (20 Points)
-The wiki will be used by users of your program (not developers). Add information on how to play the game. Think of this as the documentation for the customers of your game.
+Add information on how to play the game. Think of this as the documentation for the customers of your game.
 How to start the game
 Assumptions around user input
 Explanation of software messages/output/ and how to read the board
@@ -10,29 +9,65 @@ How to end the game
 How to find the logs to get information on what happened during a game 
 
 
-Welcome to User Documentation!
-This wiki contains information on how to play the game.
+# Welcome to the Documentation!
 
-Before we start, make sure you have read the readme file and have all prerequisites ready.
+This wiki contains various information on our Tic-Tac-Toe project. Users should expect an explanation of how to set up the game, how to read the board, how to make a move, what kind of inputs are allowed, how to play the game again, and the flow of the game itself.
 
-- First, you should run the main.py file in the tic-tac-toe folder to start game.
+There will also be logging information displayed so that we (the developers) can fix bugs and find errors in production. An explanation of how to find this information is given as well.
 
-- It will ask you whether you want to hear the rules of the game or not. Input should be one of the followings:"yes", "ye", "y", "ya", "yea", "yeah", "yup";"no", "n", "nah", "na" in either letter case. Space is not expected in the input. There will be an error message if the input is not recognized.
+## First Thing's First
 
-- After reading/skipping the rules, the game will then ask you about player names. Player name can be any string (space letters is fine)
+Before we start, make sure that you have read the README file and have all the prerequisites ready. In case you have not done that yet, please follow this guide: https://github.com/swozzy/tic-tac-toe/blob/main/README.md
 
-- The program will randomly decide the order of the player i.e. who goes first. And it will prompt a message to let you know.
+## Expected Inputs
+* For **yes/no** questions, a user can answer in a variety of different ways. _Answers are not case-sensitive and white-space is ignored._ Inputs should be one of the following: 
+    * **YES**: "yes" "ye" "y" "ya" "yea" "yeah" "yup"
+    * **NO**: "no" "n" "na" "nah" "nop" "nope"
+    * An error is thrown and the user is asked to input a valid answer if the user's response does not match any of the above keywords
+* Entering the **player's names**:
+    * Any and all inputs are allowed _so long as the player's name does not consist of nothing but white-spaces_
+    * Entering white spaces with no other text, numbers, or special characters will warn the player that nothing was entered and to try again
+* A variety of characters can be entered when **choosing a symbol**. _Spaces are once again ignored_:
+    * Choosing **X**: "x" "X"
+    * Choosing **O**: "o" "O" "0"
+* When beginning the game, an empty game board is printed. A user is expected to **choose an index** and make place their symbol in a free spot:
+    * A user enters a number (1-9). That number corresponds to a space on the board. In order to successfully place their symbol, that index must be empty
+    * Players cannot override their opponent's symbols, so entering the index of a taken spot will warn the player that the spot is taken and to choose another one. Users can tell if a spot is taken by seeing an "X" or an "O" in place of that spot's index
+    * A non-numerical input or an input with spaces will also throw an error, though now our program tells the user to enter a number (1-9) that corresponds to an empty index
 
-- The player who goes first (say player 1) can choose which symbol she/he wants. Either X or O. Input should be X or O in either case. Space is not expected.
+## Flow of the Game
+1. After running main.py, the user will be asked if they would like to hear the rules of the game.
+    * Answering **yes** will guide the player through the rules of tic-tac-toe. In addition to explaining the rules of the game, this introduction shows the user how to select a spot in the game board and what is not allowed. 
+There also four boards that are printed for reference: an empty board, a board mid-game, a game in which a player won, and a game in which players tied.
+    * Answering **no** will skip the above step.
+2. The two players are asked to input their names. Names must consist of at least one non-white-space character.
+    * _Player 1_ is asked to input their name.
+    * _Player 2_ is asked to input their name. 
+3. A player is chosen at random to go first.
+    * The console will print a message saying who will go first and who will go second.
+4. The player chosen to go first will be asked to pick their symbol first.
+    * If the first player chooses to be **X**, then the second player will be **O**
+    * If the first player chooses to be **O**, then the second player will be **X**
+    * The consoles will print a message confirming the two players' symbols
+5. Now, the game begins! An empty grid is printed with indexes in which a player can put their respective symbol.
+    * The player chosen to go first will pick a spot first. This means entering a number (1-9) of a spot that has not been taken yet
+    * The second player will do the same
+6. The two players will keep taking turns until one of them wins or the game is tied. Please see the "Win Conditions" section for what this means.
+    * If one of the players **WINS**: a "congratulations" message is printed along with the winner's name
+    * If the game ends in a **TIE**: a "game-ended-in-a-tie" message is printed
+7. The users are asked if they would like to play again
+    * Answering **yes** will restart the game from step 1. This means that players' choice of symbols, order in which they play, and their names will be overwritten
+    * Answering **no** will make the program thank the players for playing and will terminate
 
-- Player 1 can choose the first spot now. The board is assigned with indexes 1-9. Each number corresponds to a spot. Read from left to right and top to bottom.
+## Win Conditions
+* By the time the entire 3x3 grid is filled a player should have won (and consequently, the other would have lost). If there are no more empty spaces in the grid and a player has not yet won then the game ends in a tie.
+* In order to win, a player is expected to fill either an entire row, column, or a diagonal line with their chosen symbol. Below is a table demonstrating possible ways to win.
 
-- Once a player has chosen a spot, the board will be refreshed and the chosen spot will be occupied by the player's symbol. The user is expected to input numbers ONLY, and cannot reoccupy a spot. The program will also prompt error messages if any of these happens.
+| Line's Orientation  | Ways to Win| "  | "  |
+| ------------- | ------------- | ------------- | ------------- |
+| Row  | 1 2 3  | 4 5 6  | 7 8 9  |
+| Column  | 1 4 7  | 2 5 8  | 3 6 9  |
+| Diagonal  | 3 5 7  | 1 5 9  | -----  |
 
-- The game will end if any one of the players wins, or if there is a tie. User is not expected to quit in the middle of the game.
-
-- After a game has ended, the program will ask if you want to play again. Input should be one of the followings:"yes", "ye", "y", "ya", "yea", "yeah", "yup";"no", "n", "nah", "na" in either letter case. Space is not expected in the input. There will be an error message if the input is not recognized.
-
-If you choose to play again, the game will start with prompting if you want to hear rules of the game, if you choose not to start a new game, the program will end.
-
+## Logging Information
 All information on what happened during a game is logged in the game_log.log file in the folder.
