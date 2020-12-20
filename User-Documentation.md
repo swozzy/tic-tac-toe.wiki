@@ -61,7 +61,7 @@ There also four boards that are printed for reference: an empty board, a board m
 | Diagonal  | 3 5 7  | 1 5 9  | -----  |
 
 ## Logging Information
-Information regarding what happened in a game is played is logged in the game_log.log file in "tic-tac-toe-main/logger" folder. Feel free to use a text editor of your choosing to view this file. The time, date, level of the log, and details are all recorded.
+Information regarding what happened in a game is played is logged in the game_log.log file under the methods and classes folder. Feel free to use a text editor of your choosing to view this file. The time, date, level of the log, and details are all recorded. 
 
 There are a few points at which this happens:
 * When the game starts for the very first time
